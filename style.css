@@ -1,27 +1,32 @@
+:root {
+  --color-fondo: #ffffff;
+  --color-texto: #000000;
+  --color-principal: #2796a5;
+}
 * {
   box-sizing: border-box;
 }
 
 body {
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
   font-family: Arial, sans-serif;
 }
 
 h1 {
-  color: #000000;
+  color: var(--color-texto);
   font-size: 25px;
 }
 
 p {
   font-size: 18px;
-  color: #000000;
+  color: var(--color-texto);
 }
 
-.contenedor {
+.contenedor > h2 {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: right;
+  align-items: right;
   flex-direction: row;
   flex-wrap: nowrap;
   gap: 1px;
@@ -30,19 +35,19 @@ p {
   width: 600px;
 
   margin: 0 auto;
-  background-color: lightblue;
-  border: 1px solid #000000;
+  background-color: var(--color-principal);
+  border: 1px solid var(--color-texto);
   border-radius: 15px;
 }
 
 .caja {
   flex: 1;
   align-items: center;
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
   padding: 50px;
   margin: 10px;
-  border: 1px solid #000000;
+  border: 1px solid var(--color-texto);
   border-radius: 15px;
 }
 
@@ -57,7 +62,7 @@ p {
 
   margin: 0 auto;
   background-color: lightgray;
-  border: 1px solid #000000;
+  border: 1px solid var(--color-texto);
   border-radius: 15px;
 }
 
@@ -119,9 +124,7 @@ p {
   justify-content: center;
   align-items: center;
 }
-
 @media (max-width: 700px) {
-  /* GRID */
   .contenedor-grid {
     grid-template-columns: 1fr;
     width: 100%;
@@ -136,7 +139,6 @@ p {
     margin: 5px;
   }
 
-  /* GRID AREAS */
   .contenedor-areas {
     grid-template-columns: 1fr;
     grid-template-rows: 100px 300px 200px 100px;
@@ -148,7 +150,6 @@ p {
       "pie";
   }
 
-  /* FLEXBOX */
   .contenedor {
     flex-direction: column;
     flex-wrap: nowrap;
@@ -160,4 +161,29 @@ p {
     padding: 15px;
     margin: 5px;
   }
+}
+
+.contenedor-boton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+button {
+  background-color: var(--color-principal);
+  color: var(--color-texto);
+  padding: 20px 30px;
+  border: 1px solid var(--color-texto);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.25s ease;
+}
+
+button:hover {
+  background-color: white;
+}
+
+button:active {
+  transform: scale(0.95);
 }
